@@ -1,0 +1,217 @@
+# Fountain Screenplay Format Syntax Definition for CotEditor
+# Based on Fountain syntax specification: https://fountain.io/syntax/
+
+# File extensions that will automatically use this syntax
+extensions:
+  - keyString: fountain
+  - keyString: spmd
+
+# Keywords - Scene headings and related elements
+keywords:
+  # Scene Headings (INT., EXT., etc.)
+  - beginString: "^(INT|EXT|EST|INT\\./EXT|INT/EXT|I/E)[\\.\\s](.+?)$"
+    regularExpression: true
+    ignoreCase: true
+    keywordColor: "keywords"
+    bold: true
+    
+  # Forced Scene Headings (start with period)
+  - beginString: "^\\..+$"
+    regularExpression: true
+    keywordColor: "keywords"
+    bold: true
+    
+  # Scene Numbers (#1#, #A1#, etc.)
+  - beginString: "#[A-Za-z0-9\\-\\.]+#"
+    regularExpression: true
+    keywordColor: "comments"
+
+# Commands - Structural elements like page breaks and title page
+commands:
+  # Page breaks (three or more equals signs)
+  - beginString: "^==+$"
+    regularExpression: true
+    keywordColor: "commands"
+    
+  # Title Page Keys (Title:, Author:, etc.)
+  - beginString: "^(Title|Credit|Author|Authors|Source|Draft date|Contact):"
+    regularExpression: true
+    keywordColor: "commands"
+    bold: true
+
+# Types - Character-related elements
+types:
+  # Character Names (all caps on their own line)
+  - beginString: "^[A-Z][A-Z0-9\\s\\-\\.]+$"
+    regularExpression: true
+    ignoreCase: false
+    keywordColor: "types"
+    
+  # Character Extensions (V.O.), (O.S.), etc.
+  - beginString: "^[A-Z][A-Z0-9\\s\\-\\.]+\\s*\\([^)]+\\)\\s*$"
+    regularExpression: true
+    ignoreCase: false
+    keywordColor: "types"
+    
+  # Forced Character (starts with @)
+  - beginString: "^@.+$"
+    regularExpression: true
+    keywordColor: "types"
+    
+  # Dual Dialogue Marker (^ at end of character line)
+  - beginString: "\\^\\s*$"
+    regularExpression: true
+    keywordColor: "types"
+
+# Attributes - Transitions and centered text
+attributes:
+  # Transitions (end with TO:)
+  - beginString: "^[A-Z\\s]+TO:$"
+    regularExpression: true
+    ignoreCase: false
+    keywordColor: "attributes"
+    
+  # Forced Transitions (start with >)
+  - beginString: "^>.+$"
+    regularExpression: true
+    keywordColor: "attributes"
+    
+  # Centered Text (>text<)
+  - beginString: "^>.+<$"
+    regularExpression: true
+    keywordColor: "attributes"
+    italic: true
+
+# Variables - Parentheticals and lyrics
+variables:
+  # Parentheticals (dialogue instructions)
+  - beginString: "^\\s*\\(.+\\)\\s*$"
+    regularExpression: true
+    keywordColor: "variables"
+    italic: true
+    
+  # Lyrics (start with ~)
+  - beginString: "^~.+$"
+    regularExpression: true
+    keywordColor: "variables"
+    italic: true
+
+# Values - Sections and synopses
+values:
+  # Sections (# Act, ## Sequence, ### Scene)
+  - beginString: "^#+\\s+.+$"
+    regularExpression: true
+    keywordColor: "values"
+    bold: true
+
+# Strings - Notes and title page content
+strings:
+  # Character Dialogue (regular text following character names)
+  - beginString: "^[ \\t]*(?![#!]|(\\[\\[)|(SUPERIMPOSE:))(((?!@)[^\\p{Ll}\\r\\n]*?\\p{Lu}[^\\p{Ll}\\r\\n]*?)|((@)[^\\r\\n]*?))(\\(.*\\))?(\\s*\\^)?$"
+    endString: "^$"
+    regularExpression: true
+    ignoreCase: false
+  # Title Page values (content after colon)
+  - beginString: "^(Title|Credit|Author|Authors|Source|Draft date|Contact):\\s*(.+)$"
+    regularExpression: true
+
+numbers: []
+
+kind: general
+
+# Characters - Emphasis formatting
+characters:
+  # Bold text (**text**)
+  - beginString: "\\*\\*"
+    endString: "\\*\\*"
+    regularExpression: false
+    keywordColor: "characters"
+    bold: true
+    
+  # Italic text (*text*)
+  - beginString: "(?<!\\*)\\*(?!\\*)"
+    endString: "(?<!\\*)\\*(?!\\*)"
+    regularExpression: true
+    keywordColor: "characters"
+    italic: true
+    
+  # Underline text (_text_)
+  - beginString: "_"
+    endString: "_"
+    regularExpression: false
+    keywordColor: "characters"
+    underline: true
+
+# Comments
+comments:
+  # Synopses (= description)
+  - beginString: "^=\\s+.+$"
+    description: "Optional blocks of text to describe a section or scene"
+    regularExpression: true
+    italic: true
+  # Notes (double brackets [[note]])
+  - beginString: "\\[\\["
+    endString: "\\]\\]"
+    description: "Inline notes or comments"
+    regularExpression: 
+
+# Outline menu - for navigation sidebar
+outlineMenu:
+  # Scene headings
+  - beginString: "^(INT|EXT|EST|INT\\./EXT|INT/EXT|I/E|\\.)(.+?)$"
+    keyString: "$1$2"
+    bold: true
+  # Act-level sections
+  - beginString: "^#\\s+(.+?)$"
+    keyString: "# $1"
+    italic: true
+  # Sequence-level sections
+  - beginString: "^##\\s+(.+?)$"
+    keyString: "## $1"
+    italic: true
+  # Scene-level sections
+  - beginString: "^###\\s+(.+?)$"
+    keyString: "### $1"
+    italic: true
+
+# Auto-completion suggestions
+completions:
+  # Scene headings
+  - keyString: "INT. "
+  - keyString: "EXT. "
+  - keyString: "INT./EXT. "
+  - keyString: "I/E "
+  # Transitions
+  - keyString: "FADE IN:"
+  - keyString: "FADE OUT."
+  - keyString: "FADE TO:"
+  - keyString: "CUT TO:"
+  - keyString: "SMASH CUT:"
+  - keyString: "DISSOLVE TO:"
+  - keyString: "MATCH CUT:"
+  - keyString: "JUMP CUT:"
+  - keyString: "FADE TO BLACK."
+  # Character extensions
+  - keyString: "(V.O.)"
+  - keyString: "(O.S.)"
+  - keyString: "(CONT'D)"
+  # Other common elements
+  - keyString: "CONTINUED:"
+  - keyString: "FLASHBACK"
+  - keyString: "CONTINUOUS"
+  - keyString: "LATER"
+  - keyString: "MOMENTS LATER"
+
+# Comment delimiters for boneyard syntax
+commentDelimiters:
+  beginDelimiter: "/*"
+  endDelimiter: "*/"
+
+# Metadata about this syntax definition
+metadata:
+  version: "1.0"
+  lastModified: "2025-07-05"
+  distributionURL: "https://github.com/adammarcstevenson/coteditor-fountain-syntax"
+  author: "Adam Stevenson"
+  description: "Syntax highlighting for Fountain screenplay format"
+  license: "MIT"
